@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="80" viewBox="0 0 260 80">
+<rect x="2" y="8" width="256" height="64" rx="14" fill="none" stroke="#5c5c5c" stroke-width="2"/>
+<text x="130.0" y="48" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="22" font-weight="500" fill="#d6d6d6" letter-spacing="0.5">GitHub</text>
+<text x="130.0" y="64" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="8" fill="#8f8f8f" letter-spacing="3">BUILT WITH</text>
+</svg>
