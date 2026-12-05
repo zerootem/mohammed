@@ -18,7 +18,7 @@ python3 -m http.server 4173
 
 ## Deploy
 
-Pushed to `main`, the GitHub Actions workflow publishes the site to GitHub Pages.
+Live at https://zerootem.pages.dev — deploy with `npx wrangler pages deploy . --project-name=zerootem`.
 
 ## Credits
 
