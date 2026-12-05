@@ -1,25 +1,31 @@
-# Mohammed AL-Dhahebi — vCard
+# محمد الذاهبي — بطاقة vCard
 
-A personal vCard built on the [vCard template](https://github.com/codewithsadee/vcard-personal-portfolio) by codewithsadee (MIT), with the same layout, colors and components. All content and project data belong to Mohammed AL-Dhahebi, founder of ModWeeb.
+بطاقة شخصية عربية (RTL) مبنية على [قالب vCard](https://github.com/codewithsadee/vcard-personal-portfolio) من codewithsadee (رخصة MIT)، بنفس التخطيط والألوان والمكوّنات. المحتوى وبيانات المشاريع لمحمد الذاهبي، مؤسس منصة ModWeeb.
 
-## Sections
+النسخة الإنجليزية متاحة على `/en/`.
 
-- About: bio, services, milestones, platforms
-- Resume: learning, experience, skills
-- Portfolio: six real projects with category filter
-- Blog: six article cards
-- Contact: map and mailto form
+## الأقسام
 
-## Local preview
+- نبذة عني: التعريف، الخدمات، المحطات، منصات أعمل بها
+- السيرة: التعلّم، الخبرة، المهارات
+- الأعمال: ستة مشاريع حقيقية مع تصفية حسب التصنيف
+- المقالات: ست بطاقات تقود إلى المدونة
+- تواصل: خريطة ونموذج يفتح تطبيق البريد
+
+## المعاينة المحلية
 
 ```bash
 python3 -m http.server 4173
 ```
 
-## Deploy
+## النشر
 
-Live at https://zerootem.pages.dev — deploy with `npx wrangler pages deploy . --project-name=zerootem`.
+الموقع الحي: https://zerootem.pages.dev — يُنشر عبر:
 
-## Credits
+```bash
+npx wrangler pages deploy . --project-name=zerootem
+```
 
-Template © codewithsadee, MIT licensed (see `LICENSE`).
+## الشكر
+
+القالب © codewithsadee، رخصة MIT (انظر `LICENSE`).

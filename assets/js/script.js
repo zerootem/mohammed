@@ -82,7 +82,7 @@ const filterFunc = function (selectedValue) {
 
   for (let i = 0; i < filterItems.length; i++) {
 
-    if (selectedValue === "all") {
+    if (selectedValue === "all" || selectedValue === "الكل") {
       filterItems[i].classList.add("active");
     } else if (selectedValue === filterItems[i].dataset.category) {
       filterItems[i].classList.add("active");
@@ -144,16 +144,19 @@ const pages = document.querySelectorAll("[data-page]");
 for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener("click", function () {
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
-    }
+    // supports Arabic labels through data-target and English labels as a fallback
+    const target = (this.dataset.target || this.textContent).trim().toLowerCase();
+
+    pages.forEach(function (page) {
+      page.classList.toggle("active", page.dataset.page === target);
+    });
+
+    navigationLinks.forEach(function (link) {
+      link.classList.remove("active");
+    });
+
+    this.classList.add("active");
+    window.scrollTo(0, 0);
 
   });
 }
