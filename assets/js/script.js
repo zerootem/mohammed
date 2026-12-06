@@ -64,18 +64,23 @@ if (testimonialsList && testimonialsItem.length > 1) {
   let currentIndex = 0;
   let rotationPaused = false;
 
-  const showCard = function (index) {
+  const showCard = function (index, scroll) {
+    const card = testimonialsItem[index];
     testimonialsItem.forEach(function (item) { item.classList.remove("is-current"); });
-    testimonialsItem[index].classList.add("is-current");
-    testimonialsItem[index].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    card.classList.add("is-current");
+
+    if (!scroll) return;
+
+    const delta = card.getBoundingClientRect().left - testimonialsList.getBoundingClientRect().left - 15;
+    testimonialsList.scrollTo({ left: testimonialsList.scrollLeft + delta, behavior: "smooth" });
   };
 
-  showCard(0);
+  showCard(0, false);
 
   setInterval(function () {
     if (rotationPaused || modalContainer.classList.contains("active")) return;
     currentIndex = (currentIndex + 1) % testimonialsItem.length;
-    showCard(currentIndex);
+    showCard(currentIndex, true);
   }, 5000);
 
   ["mouseenter", "touchstart", "focusin"].forEach(function (type) {
@@ -86,6 +91,71 @@ if (testimonialsList && testimonialsItem.length > 1) {
     testimonialsList.addEventListener(type, function () { rotationPaused = false; }, { passive: true });
   });
 }
+
+
+// custom select variables
+const select = document.querySelector("[data-select]");
+const selectItems = document.querySelectorAll("[data-select-item]");
+const selectValue = document.querySelector("[data-selecct-value]");
+const filterBtn = document.querySelectorAll("[data-filter-btn]");
+
+select.addEventListener("click", function () { elementToggleFunc(this); });
+
+// close the dropdown when clicking outside of it
+document.addEventListener("click", function (event) {
+  if (!event.target.closest(".filter-select-box")) select.classList.remove("active");
+});
+
+// add event in all select items
+for (let i = 0; i < selectItems.length; i++) {
+  selectItems[i].addEventListener("click", function () {
+
+    let selectedValue = this.textContent.trim().toLowerCase();
+    selectValue.textContent = this.textContent.trim();
+    elementToggleFunc(select);
+    filterFunc(selectedValue);
+
+  });
+}
+
+// filter variables
+const filterItems = document.querySelectorAll("[data-filter-item]");
+
+const filterFunc = function (selectedValue) {
+
+  for (let i = 0; i < filterItems.length; i++) {
+
+    if (selectedValue === "all" || selectedValue === "الكل") {
+      filterItems[i].classList.add("active");
+    } else if (selectedValue === filterItems[i].dataset.category) {
+      filterItems[i].classList.add("active");
+    } else {
+      filterItems[i].classList.remove("active");
+    }
+
+  }
+
+}
+
+// add event in all filter button items for large screen
+let lastClickedBtn = filterBtn[0];
+
+for (let i = 0; i < filterBtn.length; i++) {
+
+  filterBtn[i].addEventListener("click", function () {
+
+    let selectedValue = this.textContent.trim().toLowerCase();
+    selectValue.textContent = this.textContent.trim();
+    filterFunc(selectedValue);
+
+    lastClickedBtn.classList.remove("active");
+    this.classList.add("active");
+    lastClickedBtn = this;
+
+  });
+
+}
+
 
 
 // contact form variables
