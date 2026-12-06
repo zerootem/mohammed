@@ -26,6 +26,7 @@ const overlay = document.querySelector("[data-overlay]");
 const modalImg = document.querySelector("[data-modal-img]");
 const modalTitle = document.querySelector("[data-modal-title]");
 const modalText = document.querySelector("[data-modal-text]");
+const modalRole = document.querySelector("[data-modal-role]");
 
 // modal toggle function
 const testimonialsModalFunc = function () {
@@ -42,6 +43,7 @@ for (let i = 0; i < testimonialsItem.length; i++) {
     modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
     modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
     modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
+    if (modalRole) modalRole.textContent = this.dataset.testimonialsRole || "";
 
     testimonialsModalFunc();
 
@@ -55,64 +57,35 @@ overlay.addEventListener("click", testimonialsModalFunc);
 
 
 
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
+// testimonials auto-rotation: highlights the next card and keeps it in view
+const testimonialsList = document.querySelector(".testimonials-list");
 
-select.addEventListener("click", function () { elementToggleFunc(this); });
+if (testimonialsList && testimonialsItem.length > 1) {
+  let currentIndex = 0;
+  let rotationPaused = false;
 
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
+  const showCard = function (index) {
+    testimonialsItem.forEach(function (item) { item.classList.remove("is-current"); });
+    testimonialsItem[index].classList.add("is-current");
+    testimonialsItem[index].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  };
 
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
+  showCard(0);
 
-  });
-}
+  setInterval(function () {
+    if (rotationPaused || modalContainer.classList.contains("active")) return;
+    currentIndex = (currentIndex + 1) % testimonialsItem.length;
+    showCard(currentIndex);
+  }, 5000);
 
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all" || selectedValue === "الكل") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
-
-  }
-
-}
-
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-
-  filterBtn[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-
+  ["mouseenter", "touchstart", "focusin"].forEach(function (type) {
+    testimonialsList.addEventListener(type, function () { rotationPaused = true; }, { passive: true });
   });
 
+  ["mouseleave", "touchend", "focusout"].forEach(function (type) {
+    testimonialsList.addEventListener(type, function () { rotationPaused = false; }, { passive: true });
+  });
 }
-
 
 
 // contact form variables

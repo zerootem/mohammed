@@ -1880,3 +1880,19 @@ textarea.form-input::-webkit-resizer { display: none; }
   .timeline-text { max-width: 700px; }
 
 }
+
+
+/* testimonials auto-rotation + role line */
+.modal-content .modal-role {
+  font-size: var(--fs-6);
+  color: var(--light-gray-70);
+  font-weight: var(--fw-300);
+  margin-bottom: 10px;
+}
+
+.testimonials-list .content-card.is-current {
+  border-color: hsl(45, 100%, 72%, 0.55);
+  box-shadow: var(--shadow-2), 0 0 0 1px hsl(45, 100%, 72%, 0.35);
+}
+
+.testimonials-list { scroll-behavior: smooth; }

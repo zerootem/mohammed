@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zerootem.pages.dev/sitemap.xml
+Sitemap: https://mdhahaby.pages.dev/sitemap.xml

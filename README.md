@@ -20,7 +20,7 @@ python3 -m http.server 4173
 
 ## النشر
 
-الموقع الحي: https://zerootem.pages.dev — يُنشر عبر:
+الموقع الحي: https://mdhahaby.pages.dev — يُنشر عبر:
 
 ```bash
 npx wrangler pages deploy . --project-name=zerootem

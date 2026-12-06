@@ -97,3 +97,48 @@ html[dir="rtl"] .service-icon-box { margin-bottom: 15px; }
 @media (min-width: 580px) {
   html[dir="rtl"] .service-icon-box { margin-bottom: 0; margin-top: 5px; }
 }
+
+/* service icons: centered on phones, aligned with the text on desktop */
+html[dir="rtl"] .service-icon-box {
+  display: flex;
+  justify-content: center;
+}
+
+html[dir="rtl"] .service-content-box { text-align: center; }
+
+@media (min-width: 580px) {
+  html[dir="rtl"] .service-icon-box { justify-content: flex-start; }
+  html[dir="rtl"] .service-content-box { text-align: right; }
+}
+
+/* phone number: keep the digits LTR but align them under their label */
+html[dir="rtl"] .contact-link[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  text-align: left;
+}
+
+/* testimonials in RTL */
+html[dir="rtl"] .testimonials-avatar-box {
+  left: auto;
+  right: 0;
+  transform: translate(-15px, -25px);
+}
+
+html[dir="rtl"] .testimonials-modal {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .modal-img-wrapper {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[dir="rtl"] .modal-close-btn {
+  right: auto;
+  left: 15px;
+}
+
+html[dir="rtl"] .modal-content { text-align: right; }
